@@ -1,4 +1,4 @@
-:root { --verde: #1f5130; --folha: #5d8a4a; --fundo: #f6f4ec; --papel: #fff; --texto: #232820; --borda: #dedac9; }
+:root { --verde: #1f5130; --folha: #5d8a4a; --fundo: #eaefe8; --papel: #fff; --texto: #232820; --borda: #dedac9; }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: var(--texto); line-height: 1.55; }
 a { color: var(--verde); }
