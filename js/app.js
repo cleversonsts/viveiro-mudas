@@ -10,7 +10,15 @@ const FOLHA = `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M25 70C20 3
 const semFoto = `<div class="sem-foto">${FOLHA}</div>`;
 const imagem = (a) => a.foto ? `<img src="${esc(a.foto)}" alt="${esc(a.nome)}">` : semFoto;
 // Se o arquivo da foto ainda não existe, mostra o desenho da folha.
-main.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.outerHTML = semFoto; }, true);
+main.addEventListener("error", (e) => {
+  if (e.target.tagName !== "IMG") return;
+  const item = e.target.closest(".galeria li");
+  if (!item) { e.target.outerHTML = semFoto; return; }
+  // Na galeria, a foto que ainda não existe simplesmente não aparece.
+  const galeria = item.parentElement;
+  item.remove();
+  if (!galeria.children.length) $("#sem-fotos").hidden = false;
+}, true);
 
 const filtros = { busca: "", porte: "", bioma: "" };
 
@@ -87,17 +95,46 @@ function abaPlantio(a) {
     <p class="aviso">Orientações gerais. Ajuste a rega e a época de plantio ao clima e ao solo da sua região.</p>`;
 }
 
+// Fotos da galeria: fotos/<id>.jpg e fotos/<id>-<tipo>.jpg
+const TIPOS_FOTO = [["", "Árvore"], ["-folhas", "Folhas"], ["-flor", "Flores"], ["-fruto", "Frutos"], ["-muda", "Muda"]];
+
+function abaFotos(a) {
+  return `
+    <ul class="galeria">${TIPOS_FOTO.map(([sufixo, rotulo]) => `
+      <li><button type="button" data-rotulo="${rotulo}">
+        <img src="fotos/${a.id}${sufixo}.jpg" alt="${rotulo}: ${esc(a.nome)}">
+        <span>${rotulo}</span>
+      </button></li>`).join("")}
+    </ul>
+    <p id="sem-fotos" hidden>Fotos em breve. Fale conosco para saber mais sobre esta árvore.</p>
+    <dialog id="ampliada">
+      <img alt="">
+      <form method="dialog"><span></span> <button class="botao">Fechar</button></form>
+    </dialog>`;
+}
+
+// Clique em uma foto da galeria para ampliar.
+main.addEventListener("click", (e) => {
+  const botao = e.target.closest(".galeria button");
+  if (!botao) return;
+  const janela = $("#ampliada");
+  const foto = botao.querySelector("img");
+  Object.assign(janela.querySelector("img"), { src: foto.src, alt: foto.alt });
+  janela.querySelector("span").textContent = botao.dataset.rotulo;
+  janela.showModal();
+});
+
 function telaArvore(a, aba) {
-  const plantio = aba === "plantio";
-  const link = (destino, rotulo, ativa) => `<a href="#/arvore/${a.id}${destino}"${ativa ? ` aria-current="page"` : ""}>${rotulo}</a>`;
+  const atual = ["plantio", "fotos"].includes(aba) ? aba : "";
+  const link = (destino, rotulo) => `<a href="#/arvore/${a.id}${destino && "/" + destino}"${destino === atual ? ` aria-current="page"` : ""}>${rotulo}</a>`;
   main.innerHTML = `
     <a href="#/">← Voltar ao catálogo</a>
     <article class="detalhe">
-      ${imagem(a)}
+      ${atual === "fotos" ? "" : imagem(a)}
       <h1>${esc(a.nome)}</h1>
       <p><em>${esc(a.cientifico)}</em></p>
-      <div class="abas">${link("", "Ficha técnica", !plantio)}${link("/plantio", "Plantio e cuidados", plantio)}</div>
-      ${plantio ? abaPlantio(a) : abaFicha(a)}
+      <div class="abas">${link("", "Ficha técnica")}${link("plantio", "Plantio e cuidados")}${link("fotos", "Fotos")}</div>
+      ${atual === "plantio" ? abaPlantio(a) : atual === "fotos" ? abaFotos(a) : abaFicha(a)}
       <a class="botao" href="#/contato/${a.id}">Quero mudas desta árvore</a>
     </article>`;
 }
@@ -146,7 +183,7 @@ function telaContato(a) {
   });
 }
 
-// Navegação: #/ (catálogo), #/arvore/id, #/arvore/id/plantio, #/contato
+// Navegação: #/ (catálogo), #/arvore/id, #/arvore/id/plantio, #/arvore/id/fotos, #/contato
 function rota() {
   const [, pagina, id, aba] = location.hash.split("/");
   const arvore = ARVORES.find((a) => a.id === id);

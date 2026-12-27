@@ -28,6 +28,18 @@ Salve cada imagem (formato .jpg, nome em minúsculas) em `fotos/`:
 - `palmito.jpg`: Palmito-juçara
 - `uvaia.jpg`: Uvaia
 
+## Galeria (aba "Fotos" de cada árvore)
+A foto principal aparece como "Árvore". Para as outras, salve em `fotos/` usando o mesmo nome com um final:
+
+| Foto | Exemplo (pitanga) |
+|---|---|
+| Folhas | `pitanga-folhas.jpg` |
+| Flores | `pitanga-flor.jpg` |
+| Frutos | `pitanga-fruto.jpg` |
+| Muda | `pitanga-muda.jpg` |
+
+Use tudo em minúsculas e `.jpg`. A foto que não existir não aparece no site.
+
 ## Publicar com GitHub Pages
 1. Crie um repositório no GitHub (ex.: `viveiro-mudas`). No plano gratuito, o Pages exige repositório público.
 2. Em **Add file > Upload files**, arraste o conteúdo desta pasta e confirme.

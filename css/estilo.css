@@ -27,9 +27,15 @@ dl div { background: var(--papel); border: 1px solid var(--borda); border-radius
 dt { font-size: .8rem; color: var(--folha); font-weight: 700; }
 dd { margin: 0; }
 .abas { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--borda); margin: 16px 0; }
-.abas a { padding: 8px 16px; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.abas a { padding: 8px 6px; font-size: .9rem; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -2px; }
 .abas a[aria-current] { border-bottom-color: var(--verde); font-weight: 700; }
 li { margin-bottom: 4px; }
+.galeria { list-style: none; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.galeria button { width: 100%; padding: 0 0 8px; border: 1px solid var(--borda); border-radius: 10px; overflow: hidden; background: var(--papel); font: inherit; color: inherit; cursor: zoom-in; }
+.galeria img { display: block; margin-bottom: 6px; }
+dialog { border: 0; border-radius: 12px; padding: 12px; max-width: min(92vw, 900px); text-align: center; }
+dialog::backdrop { background: rgb(0 0 0 / .75); }
+dialog img { display: block; width: auto; max-width: 100%; max-height: 72vh; aspect-ratio: auto; object-fit: contain; margin: 0 auto 10px; }
 .aviso { background: #fdf1dc; border-left: 4px solid #c98a1b; padding: 10px 14px; border-radius: 4px; }
 .botao { display: inline-block; background: var(--verde); color: #fff; border: 2px solid var(--verde); border-radius: 8px; padding: 10px 20px; font: inherit; text-decoration: none; cursor: pointer; }
 .botao.claro { background: transparent; color: var(--verde); }
