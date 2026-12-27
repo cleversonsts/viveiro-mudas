@@ -26,6 +26,10 @@ dl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(2
 dl div { background: var(--papel); border: 1px solid var(--borda); border-radius: 8px; padding: 10px 14px; }
 dt { font-size: .8rem; color: var(--folha); font-weight: 700; }
 dd { margin: 0; }
+.abas { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--borda); margin: 16px 0; }
+.abas a { padding: 8px 16px; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.abas a[aria-current] { border-bottom-color: var(--verde); font-weight: 700; }
+li { margin-bottom: 4px; }
 .aviso { background: #fdf1dc; border-left: 4px solid #c98a1b; padding: 10px 14px; border-radius: 4px; }
 .botao { display: inline-block; background: var(--verde); color: #fff; border: 2px solid var(--verde); border-radius: 8px; padding: 10px 20px; font: inherit; text-decoration: none; cursor: pointer; }
 .botao.claro { background: transparent; color: var(--verde); }

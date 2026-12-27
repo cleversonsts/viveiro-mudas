@@ -59,23 +59,45 @@ function listar() {
     </a></li>`).join("");
 }
 
-function telaArvore(a) {
-  const ficha = [
-    ["Família", a.familia], ["Porte", a.porte], ["Altura", a.altura], ["Crescimento", a.crescimento],
-    ["Biomas", a.biomas.join(", ")], ["Luz", a.luz], ["Folhagem", a.folhagem],
-    ["Floração", a.floracao], ["Frutificação", a.frutificacao], ["Solo", a.solo],
-    ["Rega", a.rega], ["Plantio", a.plantio], ["Usos", a.usos.join(", ")]
-  ];
+const lista = (itens, tag = "ul") => `<${tag}>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</${tag}>`;
+const cartoes = (pares) => `<dl>${pares.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+
+function abaFicha(a) {
+  return `
+    <p>${esc(a.descricao)}</p>
+    ${a.conservacao ? `<p class="aviso"><strong>Conservação:</strong> ${esc(a.conservacao)}</p>` : ""}
+    ${cartoes([
+      ["Família", a.familia], ["Porte", a.porte], ["Altura", a.altura], ["Crescimento", a.crescimento],
+      ["Biomas", a.biomas.join(", ")], ["Luz", a.luz], ["Folhagem", a.folhagem],
+      ["Floração", a.floracao], ["Frutificação", a.frutificacao], ["Solo", a.solo], ["Usos", a.usos.join(", ")]
+    ])}
+    <p class="aviso"><strong>Atenção:</strong> ${esc(a.atencao)}</p>`;
+}
+
+function abaPlantio(a) {
+  const m = MANUAIS[a.id]; // árvore nova sem manual próprio mostra só as orientações gerais
+  return `
+    ${cartoes([["Cova e espaçamento", a.plantio], ["Luz", a.luz], ["Solo", a.solo], ["Rega", a.rega]])}
+    ${m ? `<p><strong>Onde plantar:</strong> ${esc(m.local)}</p>` : ""}
+    <h2>Antes de plantar</h2>${lista(MANUAL_GERAL.antes)}
+    <h2>Passo a passo do plantio</h2>${lista(MANUAL_GERAL.passos, "ol")}
+    <h2>Cuidados no primeiro ano e depois</h2>${cartoes(MANUAL_GERAL.calendario)}
+    ${m ? `<h2>Cuidados com ${esc(a.nome)}</h2>${lista(m.cuidados)}<p><strong>Poda:</strong> ${esc(m.poda)}</p>` : ""}
+    <h2>Problemas comuns</h2>${cartoes(MANUAL_GERAL.problemas)}
+    <p class="aviso">Orientações gerais. Ajuste a rega e a época de plantio ao clima e ao solo da sua região.</p>`;
+}
+
+function telaArvore(a, aba) {
+  const plantio = aba === "plantio";
+  const link = (destino, rotulo, ativa) => `<a href="#/arvore/${a.id}${destino}"${ativa ? ` aria-current="page"` : ""}>${rotulo}</a>`;
   main.innerHTML = `
     <a href="#/">← Voltar ao catálogo</a>
     <article class="detalhe">
       ${imagem(a)}
       <h1>${esc(a.nome)}</h1>
       <p><em>${esc(a.cientifico)}</em></p>
-      <p>${esc(a.descricao)}</p>
-      ${a.conservacao ? `<p class="aviso"><strong>Conservação:</strong> ${esc(a.conservacao)}</p>` : ""}
-      <dl>${ficha.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <p class="aviso"><strong>Atenção:</strong> ${esc(a.atencao)}</p>
+      <div class="abas">${link("", "Ficha técnica", !plantio)}${link("/plantio", "Plantio e cuidados", plantio)}</div>
+      ${plantio ? abaPlantio(a) : abaFicha(a)}
       <a class="botao" href="#/contato/${a.id}">Quero mudas desta árvore</a>
     </article>`;
 }
@@ -124,12 +146,12 @@ function telaContato(a) {
   });
 }
 
-// Navegação: #/ (catálogo), #/arvore/id, #/contato
+// Navegação: #/ (catálogo), #/arvore/id, #/arvore/id/plantio, #/contato
 function rota() {
-  const [, pagina, id] = location.hash.split("/");
+  const [, pagina, id, aba] = location.hash.split("/");
   const arvore = ARVORES.find((a) => a.id === id);
   if (pagina === "contato") telaContato(arvore);
-  else if (pagina === "arvore" && arvore) telaArvore(arvore);
+  else if (pagina === "arvore" && arvore) telaArvore(arvore, aba);
   else telaCatalogo();
 
   document.querySelectorAll("nav a").forEach((l) =>
