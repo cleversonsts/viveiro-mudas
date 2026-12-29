@@ -63,6 +63,8 @@ function listar() {
       ${imagem(a)}
       <div><h2>${esc(a.nome)}</h2><em>${esc(a.cientifico)}</em>
       <p>Porte ${a.porte.toLowerCase()} · crescimento ${a.crescimento.toLowerCase()}</p>
+      ${a.frutifera ? `<span class="selo frutifera">Frutífera</span>` : ""}
+      ${a.ornamental ? `<span class="selo ornamental">Ornamental</span>` : ""}
       ${a.conservacao ? `<span class="selo">Ameaçada</span>` : ""}</div>
     </a></li>`).join("");
 }

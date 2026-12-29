@@ -21,6 +21,8 @@ img, .sem-foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .sem-foto { background: #e6ecdc; color: var(--folha); display: grid; place-items: center; }
 .sem-foto svg { width: 45%; }
 .selo { display: inline-block; background: #f7e3c4; color: #6b4200; font-size: .8rem; padding: 2px 10px; border-radius: 10px; }
+.selo.frutifera { background: #dcebd0; color: #24511a; }
+.selo.ornamental { background: #f3dcea; color: #7a1f57; }
 .detalhe > img, .detalhe > .sem-foto { max-width: 520px; display: grid; border-radius: 12px; margin-top: 14px; }
 dl { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 dl div { background: var(--papel); border: 1px solid var(--borda); border-radius: 8px; padding: 10px 14px; }

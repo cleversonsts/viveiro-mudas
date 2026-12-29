@@ -1,4 +1,5 @@
 // CATÁLOGO. Para incluir uma árvore, copie um bloco { ... }, cole antes do "];" e edite.
+// frutifera: true e ornamental: true (flores bonitas) mostram um selo no cartão do catálogo.
 // id: sem espaços nem acentos, e não pode repetir.
 // foto: salve a imagem na pasta "fotos" com o nome indicado. Sem o arquivo, aparece uma folha.
 // Alturas e épocas são aproximadas e variam com a região e o solo.
@@ -9,6 +10,7 @@ const ARVORES = [
     cientifico: "Garcinia gardneriana",
     familia: "Clusiaceae",
     foto: "fotos/bacupari.jpg",
+    frutifera: true,
     porte: "Médio",
     altura: "5–10 m",
     crescimento: "Lento",
@@ -31,6 +33,7 @@ const ARVORES = [
     cientifico: "Eugenia uniflora",
     familia: "Myrtaceae",
     foto: "fotos/pitanga.jpg",
+    frutifera: true,
     porte: "Pequeno",
     altura: "4–10 m",
     crescimento: "Lento a moderado",
@@ -97,6 +100,7 @@ const ARVORES = [
     cientifico: "Eugenia brasiliensis",
     familia: "Myrtaceae",
     foto: "fotos/grumixama.jpg",
+    frutifera: true,
     porte: "Médio",
     altura: "6–15 m; menor em cultivo",
     crescimento: "Lento",
@@ -119,6 +123,7 @@ const ARVORES = [
     cientifico: "Bauhinia forficata",
     familia: "Fabaceae",
     foto: "fotos/pata-de-vaca.jpg",
+    ornamental: true,
     porte: "Médio",
     altura: "5–9 m",
     crescimento: "Rápido",
@@ -163,6 +168,7 @@ const ARVORES = [
     cientifico: "Campomanesia xanthocarpa",
     familia: "Myrtaceae",
     foto: "fotos/guabiroba.jpg",
+    frutifera: true,
     porte: "Médio",
     altura: "5–15 m",
     crescimento: "Lento a moderado",
@@ -185,6 +191,7 @@ const ARVORES = [
     cientifico: "Euterpe edulis",
     familia: "Arecaceae",
     foto: "fotos/palmito.jpg",
+    frutifera: true,
     porte: "Médio",
     altura: "5–12 m",
     crescimento: "Lento",
@@ -207,6 +214,7 @@ const ARVORES = [
     cientifico: "Eugenia pyriformis",
     familia: "Myrtaceae",
     foto: "fotos/uvaia.jpg",
+    frutifera: true,
     porte: "Médio",
     altura: "5–13 m; menor em cultivo",
     crescimento: "Lento a moderado",
