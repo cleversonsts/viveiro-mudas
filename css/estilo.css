@@ -45,3 +45,24 @@ dialog img { display: block; width: auto; max-width: 100%; max-height: 72vh; asp
 label { display: block; margin-bottom: 12px; }
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
 footer { text-align: center; padding: 20px; font-size: .85rem; border-top: 1px solid var(--borda); }
+
+/* Página inicial */
+body.inicio main { max-width: none; padding: 0; }
+.heroi { min-height: 78vh; display: flex; align-items: flex-end; background: var(--verde) center / cover; }
+.faixa { width: 100%; padding: 90px max(20px, calc(50% - 500px)) 40px; background: linear-gradient(transparent, rgb(10 35 18 / .88) 45%); color: #fff; }
+.faixa h1 { color: #fff; font-size: clamp(2.2rem, 7vw, 4rem); max-width: 14ch; margin: 0; }
+.faixa p { font-size: 1.1rem; }
+.heroi .botao.claro, .chamada .botao.claro { background: #fff; border-color: #fff; color: var(--verde); }
+.botao.contorno { background: transparent; border-color: #fff; }
+.bloco { max-width: 1040px; margin: 0 auto; padding: 36px 20px; }
+.bloco > h2, .duas h2, .chamada h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+.numeros { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 20px; text-align: center; }
+.numeros strong { display: block; font: 700 3.2rem Georgia, serif; color: var(--verde); }
+.duas { display: grid; gap: 30px; align-items: center; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.duas img { border-radius: 16px; }
+.caminhos { padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.caminhos a { display: block; height: 100%; padding: 20px; background: var(--papel); border: 1px solid var(--borda); border-radius: 12px; text-decoration: none; color: var(--texto); }
+.caminhos a::before { counter-increment: passo; content: "0" counter(passo); font: 700 1.6rem Georgia, serif; color: var(--folha); }
+.caminhos h3 { margin: .3em 0; color: var(--verde); }
+.chamada { background: var(--verde); color: #fff; text-align: center; padding: 48px 20px; }
+.chamada h2 { color: #fff; }

@@ -58,7 +58,11 @@ function listar() {
   $("#contagem").textContent = achadas.length === 0
     ? "Nenhuma árvore encontrada. Tente outro filtro."
     : `${achadas.length} ${achadas.length === 1 ? "espécie" : "espécies"}`;
-  $("#grade").innerHTML = achadas.map((a) => `
+  $("#grade").innerHTML = achadas.map(cartao).join("");
+}
+
+function cartao(a) {
+  return `
     <li><a class="cartao" href="#/arvore/${a.id}">
       ${imagem(a)}
       <div><h2>${esc(a.nome)}</h2><em>${esc(a.cientifico)}</em>
@@ -66,7 +70,7 @@ function listar() {
       ${a.frutifera ? `<span class="selo frutifera">Frutífera</span>` : ""}
       ${a.ornamental ? `<span class="selo ornamental">Ornamental</span>` : ""}
       ${a.conservacao ? `<span class="selo">Ameaçada</span>` : ""}</div>
-    </a></li>`).join("");
+    </a></li>`;
 }
 
 const lista = (itens, tag = "ul") => `<${tag}>${itens.map((i) => `<li>${esc(i)}</li>`).join("")}</${tag}>`;
@@ -130,7 +134,7 @@ function telaArvore(a, aba) {
   const atual = ["plantio", "fotos"].includes(aba) ? aba : "";
   const link = (destino, rotulo) => `<a href="#/arvore/${a.id}${destino && "/" + destino}"${destino === atual ? ` aria-current="page"` : ""}>${rotulo}</a>`;
   main.innerHTML = `
-    <a href="#/">← Voltar ao catálogo</a>
+    <a href="#/catalogo">← Voltar ao catálogo</a>
     <article class="detalhe">
       ${atual === "fotos" ? "" : imagem(a)}
       <h1>${esc(a.nome)}</h1>
@@ -185,16 +189,20 @@ function telaContato(a) {
   });
 }
 
-// Navegação: #/ (catálogo), #/arvore/id, #/arvore/id/plantio, #/arvore/id/fotos, #/contato
+// Navegação: #/ (início), #/catalogo, #/arvore/id, #/arvore/id/plantio, #/arvore/id/fotos, #/contato
 function rota() {
   const [, pagina, id, aba] = location.hash.split("/");
   const arvore = ARVORES.find((a) => a.id === id);
   if (pagina === "contato") telaContato(arvore);
   else if (pagina === "arvore" && arvore) telaArvore(arvore, aba);
-  else telaCatalogo();
+  else if (pagina === "catalogo") telaCatalogo();
+  else telaInicio();
+
+  const atual = pagina === "contato" ? "contato" : pagina === "catalogo" || pagina === "arvore" ? "catalogo" : "inicio";
+  document.body.classList.toggle("inicio", atual === "inicio");
 
   document.querySelectorAll("nav a").forEach((l) =>
-    l.toggleAttribute("aria-current", l.dataset.aba === (pagina === "contato" ? "contato" : "catalogo")));
+    l.toggleAttribute("aria-current", l.dataset.aba === atual));
   window.scrollTo(0, 0);
 }
 

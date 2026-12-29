@@ -11,6 +11,7 @@ Dê dois cliques em `index.html`.
 | Nome, cidade, WhatsApp, e-mail, RENASEM | `js/config.js` |
 | Árvores do catálogo | `js/arvores.js` |
 | Manual de plantio e cuidados | `js/manuais.js` |
+| Textos e fotos da página inicial | `js/inicio.js` |
 | Cores e aparência | `css/estilo.css` |
 | Fotos | salve em `fotos/` com os nomes listados abaixo |
 
