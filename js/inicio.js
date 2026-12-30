@@ -1,8 +1,7 @@
 // PÁGINA INICIAL. Os textos podem ser editados à vontade.
 // Fotos usadas no topo e no meio da página: troque pelos caminhos das suas.
-// Cada foto do topo troca sozinha; o id liga a legenda à página da árvore.
-const FOTOS_TOPO = ["palmito", "olandi", "grumixama"];
-const FOTOS_INICIO = { sobre: "fotos/olandi.jpg" };
+// Para trocar a foto do topo, substitua o arquivo fotos/capa.jpg.
+const FOTOS_INICIO = { capa: "fotos/capa.jpg", sobre: "fotos/olandi.jpg" };
 const DESTAQUES = ["pitanga", "grumixama", "palmito"]; // ids de arvores.js
 
 // Desenhos simples de cada bioma.
@@ -50,28 +49,6 @@ function montarEscolha() {
 
 const poucoMovimento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function animarTopo(topo) {
-  const slides = main.querySelectorAll(".slide");
-  const pontos = main.querySelectorAll(".ponto");
-  const legenda = $("#legenda"), pausa = $("#pausa");
-  let atual = 0, parado = poucoMovimento();
-  const ir = (n) => {
-    atual = n % slides.length;
-    slides.forEach((s, i) => s.classList.toggle("ativo", i === atual));
-    pontos.forEach((b, i) => b.setAttribute("aria-pressed", i === atual));
-    legenda.href = `#/arvore/${topo[atual].id}`;
-    legenda.textContent = `Na foto: ${topo[atual].nome} →`;
-  };
-  const rotular = () => { pausa.textContent = parado ? "Continuar" : "Pausar"; };
-  pontos.forEach((b, i) => b.addEventListener("click", () => ir(i)));
-  pausa.addEventListener("click", () => { parado = !parado; rotular(); });
-  rotular();
-  const relogio = setInterval(() => {
-    if (!legenda.isConnected) return clearInterval(relogio); // saiu da página inicial
-    if (!parado) ir(atual + 1);
-  }, 6000);
-}
-
 function contar(el) {
   const ate = Number(el.dataset.ate), inicio = performance.now();
   const passo = (agora) => {
@@ -95,7 +72,6 @@ function revelar() {
 }
 
 function telaInicio() {
-  const topo = FOTOS_TOPO.map((id) => ARVORES.find((a) => a.id === id)).filter(Boolean);
   const biomas = new Set(ARVORES.flatMap((a) => a.biomas));
   const numeros = [
     [ARVORES.length, "espécies nativas no catálogo"],
@@ -108,19 +84,13 @@ function telaInicio() {
     ["#/contato", "Peça suas mudas", "Conte onde vai plantar e tire suas dúvidas com o viveiro."]
   ];
   main.innerHTML = `
-    <section class="heroi">
-      ${topo.map((a, i) => `<div class="slide${i ? "" : " ativo"}" style="background-image: url('${esc(a.foto)}')"></div>`).join("")}
+    <section class="heroi" style="background-image: url('${FOTOS_INICIO.capa}')">
       <div class="faixa">
         <p class="sobretitulo">Viveiro de mudas nativas · ${esc(CONFIG.cidade)}</p>
         <h1>A floresta começa em uma muda</h1>
         <p>Árvores nativas para o quintal, o sítio e a recuperação de áreas.</p>
         <p class="acoes"><a class="botao claro" href="#/catalogo">Ver o catálogo</a>
         <a class="botao contorno" href="#/contato">Falar com o viveiro</a></p>
-        <div class="controles">
-          <a id="legenda" href="#/arvore/${topo[0].id}">Na foto: ${esc(topo[0].nome)} →</a>
-          <span>${topo.map((a, i) => `<button type="button" class="ponto" aria-label="Foto ${i + 1}: ${esc(a.nome)}" aria-pressed="${!i}"></button>`).join("")}
-          <button type="button" id="pausa">Pausar</button></span>
-        </div>
       </div>
     </section>
     <section class="bloco painel"><ul class="numeros">
@@ -168,7 +138,6 @@ function telaInicio() {
       <p>Diga o espaço que você tem e o que espera da árvore. Ajudamos na escolha.</p>
       <a class="botao claro" href="#/contato">Entrar em contato</a>
     </section>`;
-  animarTopo(topo);
   montarEscolha();
   main.querySelectorAll("[data-bioma]").forEach((botao) => botao.addEventListener("click", () => {
     Object.assign(filtros, { busca: "", porte: "", bioma: botao.dataset.bioma });

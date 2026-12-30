@@ -48,16 +48,8 @@ footer { text-align: center; padding: 20px; font-size: .85rem; border-top: 1px s
 
 /* Página inicial */
 body.inicio main { max-width: none; padding: 0; }
-.heroi { position: relative; overflow: hidden; min-height: 78vh; display: flex; align-items: flex-end; background: var(--verde); }
-.slide { position: absolute; inset: 0; background: center / cover; opacity: 0; transform: scale(1); transition: opacity 1.2s, transform 7s linear; }
-.slide.ativo { opacity: 1; transform: scale(1.1); }
+.heroi { position: relative; overflow: hidden; min-height: 78vh; display: flex; align-items: flex-end; background: var(--verde) center / cover; }
 .heroi .faixa { position: relative; }
-.controles { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-.controles a { color: #fff; }
-.controles button { font: inherit; color: #fff; background: transparent; border: 1px solid #fff; cursor: pointer; }
-.controles .ponto { width: 16px; height: 16px; border-radius: 50%; padding: 0; margin-right: 6px; vertical-align: middle; }
-.controles .ponto[aria-pressed="true"] { background: #fff; }
-#pausa { border-radius: 14px; padding: 2px 12px; font-size: .85rem; }
 .faixa { width: 100%; padding: 90px max(20px, calc(50% - 500px)) 40px; background: linear-gradient(transparent, rgb(10 35 18 / .88) 45%); color: #fff; }
 .faixa h1 { color: #fff; font-size: clamp(2.2rem, 7vw, 4rem); max-width: 14ch; margin: 0; }
 .faixa p { font-size: 1.1rem; }
@@ -89,7 +81,7 @@ body.inicio main { max-width: none; padding: 0; }
 @keyframes brotar { from { opacity: 0; transform: scale(.85); } }
 .caminhos a, .cartao { transition: transform .25s, box-shadow .25s; }
 .caminhos a:hover, .cartao:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgb(31 81 48 / .18); }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .slide.ativo { transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* Identidade visual: cores, fontes e formas */
 :root { --verde: #123f2a; --folha: #4f8a3c; --fundo: #f7f3e9; --borda: #e6dfcc; --terra: #e2a33b; }
