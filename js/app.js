@@ -207,7 +207,20 @@ function rota() {
 }
 
 $("#marca").textContent = CONFIG.nome;
-$("#rodape").textContent = [CONFIG.nome, CONFIG.cidade, CONFIG.renasem && `RENASEM ${CONFIG.renasem}`].filter(Boolean).join(" · ");
+$("#rodape").innerHTML = `
+  <div class="colunas">
+    <div><strong>${esc(CONFIG.nome)}</strong><p>Mudas de árvores nativas, com informação para plantar e cuidar.</p></div>
+    <div><strong>Navegar</strong><a href="#/">Início</a><a href="#/catalogo">Catálogo</a><a href="#/contato">Contato</a></div>
+    <div><strong>Contato</strong>${CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ""}<span>${esc(CONFIG.horario)}</span></div>
+  </div>
+  <p class="final">${esc([CONFIG.nome, CONFIG.cidade, CONFIG.renasem && `RENASEM ${CONFIG.renasem}`].filter(Boolean).join(" · "))}</p>`;
+
+// Botão flutuante do WhatsApp e cabeçalho que ganha fundo ao rolar.
+if (CONFIG.whatsapp) {
+  document.body.insertAdjacentHTML("beforeend",
+    `<a class="zap" href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>`);
+}
+window.addEventListener("scroll", () => document.body.classList.toggle("rolou", scrollY > 40), { passive: true });
 document.title = `${CONFIG.nome} | Árvores nativas`;
 window.addEventListener("hashchange", rota);
 rota();
