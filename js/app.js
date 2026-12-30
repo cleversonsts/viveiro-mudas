@@ -196,7 +196,10 @@ function rota() {
   if (pagina === "contato") telaContato(arvore);
   else if (pagina === "arvore" && arvore) telaArvore(arvore, aba);
   else if (pagina === "catalogo") telaCatalogo();
-  else telaInicio();
+  else {
+    Object.assign(filtros, { busca: "", porte: "", bioma: "" }); // o catálogo recomeça sem filtros
+    telaInicio();
+  }
 
   const atual = pagina === "contato" ? "contato" : pagina === "catalogo" || pagina === "arvore" ? "catalogo" : "inicio";
   document.body.classList.toggle("inicio", atual === "inicio");
