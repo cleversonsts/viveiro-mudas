@@ -1,9 +1,10 @@
 // DADOS DO VIVEIRO. É o único lugar que precisa mudar.
 const CONFIG = {
   nome: "Nativa Viveiro",
-  cidade: "Santa Catarina",
-  whatsapp: "554799692467",
-  email: "cleverson.cmc@gmail.com",
-  horario: "Segunda a sábado, horário a combinar",
+  cidade: "Pirabeiraba, Joinville (SC)",
+  whatsapp: "5547991146706",             // só números: 55 + DDD + número
+  email: "nativaviveirodemudas@gmail.com",
+  instagram: "nativaviveiro",
+  horario: "",                             // horário de atendimento (opcional)
   renasem: ""                             // número de inscrição no RENASEM
 };

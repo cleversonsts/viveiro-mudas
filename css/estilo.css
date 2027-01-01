@@ -118,3 +118,6 @@ footer { background: #0b2a1c; color: #cfdccf; border: 0; text-align: left; paddi
 .colunas a, .colunas span { display: block; color: #cfdccf; margin-bottom: 4px; overflow-wrap: anywhere; }
 .final { max-width: 1000px; margin: 24px auto 0; border-top: 1px solid rgb(255 255 255 / .15); padding-top: 14px; }
 .zap { position: fixed; right: 18px; bottom: 18px; z-index: 6; background: #1f8f4e; color: #fff; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 999px; box-shadow: 0 8px 22px rgb(0 0 0 / .3); }
+.servicos { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.servicos li { background: #fff; border-radius: 22px; padding: 20px; border-top: 5px solid var(--terra); box-shadow: 0 6px 18px rgb(18 63 42 / .08); }
+.servicos h3 { margin: 0 0 .4em; color: var(--verde); }

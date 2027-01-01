@@ -74,9 +74,15 @@ function revelar() {
 function telaInicio() {
   const biomas = new Set(ARVORES.flatMap((a) => a.biomas));
   const numeros = [
-    [ARVORES.length, "espécies nativas no catálogo"],
-    [ARVORES.filter((a) => a.frutifera).length, "frutíferas"],
-    [biomas.size, "biomas representados"]
+    [90, "+", "espécies produzidas no viveiro"],
+    [ARVORES.length, "", "fichas completas no catálogo"],
+    [ARVORES.filter((a) => a.frutifera).length, "", "frutíferas no catálogo"]
+  ];
+  const servicos = [
+    ["Reposição florestal", "Cuidamos da doação de mudas nativas para reposição, até a entrega ao órgão ambiental."],
+    ["Restauração de áreas", "Mudas para PRAD (projeto de recuperação de área degradada). Também elaboramos o projeto."],
+    ["Plantio", "Nossa equipe também faz o plantio das mudas."],
+    ["Educação ambiental", "Participamos de feiras e eventos, aproximando as pessoas das plantas nativas."]
   ];
   const caminhos = [
     ["#/catalogo", "Escolha a espécie", "Ficha técnica e fotos para comparar porte, luz, solo e época de frutos."],
@@ -86,23 +92,36 @@ function telaInicio() {
   main.innerHTML = `
     <section class="heroi" style="background-image: url('${FOTOS_INICIO.capa}')">
       <div class="faixa">
-        <p class="sobretitulo">Viveiro de mudas nativas · ${esc(CONFIG.cidade)}</p>
+        <p class="sobretitulo">Viveiro de mudas da Mata Atlântica · ${esc(CONFIG.cidade)}</p>
         <h1>A floresta começa em uma muda</h1>
-        <p>Árvores nativas para o quintal, o sítio e a recuperação de áreas.</p>
+        <p>Mudas nativas cultivadas desde a semente, para plantar, repor e restaurar.</p>
         <p class="acoes"><a class="botao claro" href="#/catalogo">Ver o catálogo</a>
         <a class="botao contorno" href="#/contato">Falar com o viveiro</a></p>
       </div>
     </section>
     <section class="bloco painel"><ul class="numeros">
-      ${numeros.map(([n, r]) => `<li><strong data-ate="${n}">${n}</strong>${r}</li>`).join("")}
+      ${numeros.map(([n, mais, r]) => `<li><strong><span data-ate="${n}">${n}</span>${mais}</strong>${r}</li>`).join("")}
     </ul></section>
     <section class="bloco duas">
       <div>
-        <h2>Plantar nativa é devolver vida ao lugar</h2>
-        <p>Árvores nativas oferecem abrigo e alimento à fauna, protegem o solo e a água e fazem parte da paisagem da nossa região.</p>
-        <p>Antes de comprar, conheça cada espécie: o tamanho que ela alcança, o solo de que gosta e os cuidados que pede.</p>
+        <h2>Da semente à muda pronta para plantar</h2>
+        <p>Somos um viveiro dedicado às espécies da Mata Atlântica. Cultivamos a partir de sementes, para preservar a variabilidade genética, e só vendemos a muda quando ela está pronta para o plantio.</p>
+        <p>Produzimos pioneiras, que crescem rápido e gostam de sol, e secundárias, de crescimento lento, para enriquecer áreas em recuperação e agroflorestas.</p>
       </div>
       <img src="${FOTOS_INICIO.sobre}" alt="Árvore nativa em área verde">
+    </section>
+    <section class="bloco">
+      <h2>O que fazemos</h2>
+      <ul class="servicos">${servicos.map(([titulo, texto]) => `<li><h3>${titulo}</h3><p>${texto}</p></li>`).join("")}</ul>
+      <a class="botao" href="#/contato">Pedir um orçamento</a>
+    </section>
+    <section class="bloco">
+      <h2>Quem somos</h2>
+      <p>A Nativa nasceu em 2023, criada por duas biólogas que se conheceram na graduação.</p>
+      <ul class="servicos">
+        <li><h3>Manuella Yamamoto</h3><p>Bióloga, mestre em Botânica. Trabalha com agrofloresta, agricultura sintrópica e sistemática de plantas.</p></li>
+        <li><h3>Raissa Iana L. Jardim</h3><p>Bióloga, mestre em Ecologia e Conservação e doutoranda em Ecologia na Universidade de Exeter.</p></li>
+      </ul>
     </section>
     <section class="bloco biomas">
       <h2>Nossas árvores e seus biomas</h2>

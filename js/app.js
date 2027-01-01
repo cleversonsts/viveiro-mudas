@@ -31,7 +31,7 @@ function telaCatalogo() {
   const biomas = [...new Set(ARVORES.flatMap((a) => a.biomas))].sort();
   main.innerHTML = `
     <section class="intro">
-      <h1>Árvores nativas do Brasil</h1>
+      <h1>Árvores nativas da Mata Atlântica</h1>
       <p>Conheça cada espécie antes de plantar e fale conosco para comprar as mudas.</p>
     </section>
     <form class="filtros" onsubmit="return false">
@@ -150,9 +150,10 @@ function telaContato(a) {
   main.innerHTML = `
     <section class="contato">
       <h1>Contato e compra de mudas</h1>
-      <p>${esc(CONFIG.cidade)} · ${esc(CONFIG.horario)}</p>
+      <p>${esc([CONFIG.cidade, CONFIG.horario].filter(Boolean).join(" · "))}</p>
       ${CONFIG.whatsapp ? `<p>WhatsApp: <a href="https://wa.me/${CONFIG.whatsapp}" target="_blank" rel="noopener">${esc(CONFIG.whatsapp.replace(/^55(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3"))}</a></p>` : ""}
       ${CONFIG.email ? `<p>E-mail: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>` : ""}
+      ${CONFIG.instagram ? `<p>Instagram: <a href="https://www.instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a></p>` : ""}
       ${semCanal ? `<p class="aviso">Canais de contato ainda não configurados (arquivo js/config.js).</p>` : ""}
       <form id="form">
         <label>Seu nome <input name="nome" required></label>
@@ -212,9 +213,9 @@ function rota() {
 $("#marca").textContent = CONFIG.nome;
 $("#rodape").innerHTML = `
   <div class="colunas">
-    <div><strong>${esc(CONFIG.nome)}</strong><p>Mudas de árvores nativas, com informação para plantar e cuidar.</p></div>
+    <div><strong>${esc(CONFIG.nome)}</strong><p>Mudas nativas da Mata Atlântica, cultivadas desde a semente.</p></div>
     <div><strong>Navegar</strong><a href="#/">Início</a><a href="#/catalogo">Catálogo</a><a href="#/contato">Contato</a></div>
-    <div><strong>Contato</strong>${CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ""}<span>${esc(CONFIG.horario)}</span></div>
+    <div><strong>Contato</strong>${CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ""}${CONFIG.instagram ? `<a href="https://www.instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a>` : ""}<span>${esc(CONFIG.cidade)}</span></div>
   </div>
   <p class="final">${esc([CONFIG.nome, CONFIG.cidade, CONFIG.renasem && `RENASEM ${CONFIG.renasem}`].filter(Boolean).join(" · "))}</p>`;
 
